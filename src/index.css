@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 25% 8%;
+    --foreground: 45 80% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 45 80% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 45 80% 95%;
+
+    --primary: 45 85% 55%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 155 45% 30%;
+    --secondary-foreground: 45 80% 95%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 155 50% 25%;
+    --accent-foreground: 45 80% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 45 85% 55%;
+
+    --radius: 0.75rem;
+
+    --eid-gold: 45 85% 55%;
+    --eid-gold-light: 45 90% 70%;
+    --eid-green: 155 50% 35%;
+    --eid-green-dark: 155 45% 20%;
+    --eid-navy: 220 25% 8%;
+    --eid-navy-light: 220 20% 15%;
+
+    --font-arabic: 'Tajawal', 'Cairo', sans-serif;
+    --font-english: 'Inter', 'Roboto', sans-serif;
+    --font-display-ar: 'Amiri', serif;
+    --font-display-en: 'Inter', sans-serif;
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 45 80% 95%;
+    --sidebar-primary: 45 85% 55%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 155 50% 25%;
+    --sidebar-accent-foreground: 45 80% 95%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 45 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Language specific styles */
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+  .font-arabic h1, .font-arabic h2, .font-arabic h3, .font-arabic h4, .font-arabic h5, .font-arabic h6 {
+    font-family: var(--font-display-ar);
+  }
+
+  .font-english {
+    font-family: var(--font-english);
+  }
+  .font-english h1, .font-english h2, .font-english h3, .font-english h4, .font-english h5, .font-english h6 {
+    font-family: var(--font-display-en);
+    font-weight: 800;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--eid-gold)), hsl(var(--eid-gold-light)));
+  }
+
+  .bg-gradient-eid {
+    background: linear-gradient(180deg, hsl(var(--eid-navy)) 0%, hsl(var(--eid-green-dark)) 100%);
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(135deg, hsl(var(--eid-navy-light)) 0%, hsl(var(--card)) 100%);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 0 30px hsl(var(--eid-gold) / 0.2), 0 0 60px hsl(var(--eid-gold) / 0.1);
+  }
+
+  .shadow-gold-sm {
+    box-shadow: 0 0 15px hsl(var(--eid-gold) / 0.15);
+  }
+
+  .border-gold {
+    border-color: hsl(var(--eid-gold) / 0.3);
+  }
+
+  .glow-gold {
+    filter: drop-shadow(0 0 10px hsl(var(--eid-gold) / 0.4));
+  }
+
+  .lantern-float {
+    animation: lanternFloat 4s ease-in-out infinite;
+  }
+
+  .star-twinkle {
+    animation: starTwinkle 2s ease-in-out infinite;
+  }
+}
+
+@keyframes lanternFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
